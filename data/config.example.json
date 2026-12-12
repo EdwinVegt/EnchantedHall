@@ -1,0 +1,21 @@
+{
+  "allowedAccountIds": [],
+  "streaming": {
+    "bind": "127.0.0.1",
+    "port": 27880,
+    "baseUrl": "http://127.0.0.1:27880"
+  },
+  "lighting": {
+    "colorOrder": "random",
+    "updateHz": 8,
+    "placement": "auto"
+  },
+  "effects": true,
+  "reverb": 20,
+  "zone": {
+    "world": 0,
+    "leak": 0.2,
+    "width": 800
+  },
+  "manualLights": []
+}

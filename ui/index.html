@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
+   Enchanted Hall
+  </title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<main hidden="" id="panel">
+<header>
+<div>
+<h1>
+      Enchanted Hall
+     </h1>
+</div>
+<button id="close" title="Close">
+     ×
+    </button>
+</header>
+<div class="line">
+<label>
+     Personal volume
+    </label>
+<input id="personal" max="100" min="0" type="range" value="100"/>
+<output id="personalOut">
+     100%
+    </output>
+</div>
+<section hidden="" id="listener">
+<h3 id="listenerTrack">
+     Nothing playing
+    </h3>
+<p class="muted" id="listenerStatus">
+</p>
+</section>
+<nav hidden="" id="tabs">
+<button class="active" data-tab="playback">
+     Playback
+    </button>
+<button data-tab="library">
+     Library
+    </button>
+<button data-tab="lighting">
+     Lighting
+    </button>
+<button data-tab="settings">
+     Settings
+    </button>
+</nav>
+<div id="notice" role="status">
+</div>
+<section class="page" data-staff="" hidden="" id="playback">
+<div class="now">
+<div class="eyebrow">
+      GREAT HALL ·
+      <span id="listeners">
+       0
+      </span>
+      NEARBY
+     </div>
+<h2 id="track">
+      Nothing playing
+     </h2>
+<p class="muted" id="artist">
+</p>
+<div class="time">
+<span id="elapsed">
+       0:00
+      </span>
+<span id="duration">
+       0:00
+      </span>
+</div>
+<input id="seek" max="1" min="0" step="0.1" type="range" value="0"/>
+<div class="controls">
+<button data-action="previous">
+       Previous
+      </button>
+<button class="gold" data-action="play">
+       Play
+      </button>
+<button data-action="pause">
+       Pause
+      </button>
+<button data-action="next">
+       Next
+      </button>
+<button data-action="stop">
+       Stop
+      </button>
+</div>
+<div class="line">
+<label for="volume">
+       Hall volume
+      </label>
+<input id="volume" max="100" min="0" type="range"/>
+<output id="volumeOut">
+</output>
+</div>
+<p class="muted" id="playStatus" role="status">
+      No track playing
+     </p>
+<div class="controls">
+<button id="retryAudio">
+       Retry audio
+      </button>
+<button id="shuffle">
+       Shuffle: off
+      </button>
+<button id="repeat">
+       Repeat: off
+      </button>
+</div>
+</div>
+<h3>
+     Upload music
+    </h3>
+<div class="line">
+<button class="gold" id="pickFile">
+      Choose audio file
+     </button>
+<input accept=".mp3,.ogg,.wav,audio/mpeg,audio/ogg,audio/wav" hidden="" id="fileInput" type="file"/>
+<span class="muted" id="fileName">
+      No file selected
+     </span>
+</div>
+<div class="add">
+<input id="uploadTitle" maxlength="100" placeholder="Song title"/>
+<button class="gold" disabled="" id="uploadButton">
+      Upload &amp; queue
+     </button>
+<button hidden="" id="uploadCancel">
+      Cancel
+     </button>
+</div>
+<div class="line">
+<label>
+<input checked="" id="uploadQueue" type="checkbox"/>
+      Add to queue after upload
+     </label>
+</div>
+<progress hidden="" id="uploadProgress" max="100" value="0">
+</progress>
+<p class="muted" id="uploadStatus" role="status">
+     MP3, OGG or WAV · 30 MiB max.
+    </p>
+<div class="dropAudio" id="dropAudio">
+     Or drop an audio file here
+    </div>
+<div class="sectionhead">
+<h3>
+      Up next
+     </h3>
+<button data-action="clear">
+      Clear queue
+     </button>
+</div>
+<div id="queue">
+</div>
+</section>
+<section class="page" data-staff="" hidden="" id="library">
+<h3>
+     Music library
+    </h3>
+<div id="libraryList">
+</div>
+</section>
+<section class="page" data-staff="" hidden="" id="lighting">
+<div class="line">
+<h3>
+      Lighting presets
+     </h3>
+<label>
+<input id="lightEnabled" type="checkbox"/>
+      Enable lights
+     </label>
+</div>
+<div class="presets" id="presets"></div>
+<div class="line presetActions"><button id="newPreset">+ New preset</button><button id="editPreset" hidden>Edit preset</button><button id="deletePreset" hidden>Delete preset</button></div>
+<div id="presetEditor" class="now" hidden>
+<div class="line"><h3 id="presetEditorTitle">New colour preset</h3></div>
+<div class="line"><label for="presetName">Name</label><input id="presetName" type="text" maxlength="32" placeholder="Preset name"/></div>
+<div class="presetColors" id="presetColors"></div>
+<div class="line"><button id="addColor">+ Colour</button><output id="colorCount"></output></div>
+<div class="controls"><button id="savePreset" class="gold">Save preset</button><button id="cancelPreset">Cancel</button></div>
+</div>
+
+<div class="line">
+<label>
+      Brightness
+     </label>
+<input id="brightness" max="100" min="1" type="range"/>
+<output id="brightnessOut">
+</output>
+</div>
+<div class="line">
+<label>
+      Reaction strength
+     </label>
+<input id="reaction" max="100" min="0" type="range"/>
+<output id="reactionOut">
+</output>
+</div>
+<div class="line">
+<label>
+      Detected tempo
+     </label>
+<output id="tempoStatus">
+      Waiting for music
+     </output>
+</div>
+<div class="line">
+<label>
+      Light show
+     </label>
+<select id="show">
+<option value="pulse">
+       Music pulse
+      </option>
+<option value="wave">
+       Traveling wave
+      </option>
+<option value="chase">
+       Rhythmic chase
+      </option>
+<option value="static">Still lights</option>
+<option value="cycle">Cycle shows</option>
+<option value="random">Random shows</option>
+</select>
+</div>
+<div id="rotationControls" hidden><div class="line"><label for="showInterval">Change every</label><input id="showInterval" type="number" min="5" max="60" step="1"/><span class="muted">seconds</span></div><div class="line"><label>Active show</label><output id="activeShow">Waiting for music</output></div></div>
+<div class="line">
+<label>
+      Movement speed
+     </label>
+<input id="speed" max="100" min="0" type="range"/>
+<output id="speedOut">
+</output>
+</div>
+<div class="line">
+<label>
+      Movement distance
+     </label>
+<input id="travel" max="100" min="0" type="range"/>
+<output id="travelOut">
+</output>
+</div>
+<div class="line">
+<label>
+      Light count (max 24)
+     </label>
+<input id="count" max="24" min="1" type="number"/>
+</div>
+<div class="line">
+<label>
+      Light radius (cm)
+     </label>
+<input id="radius" max="1800" min="500" step="100" type="number"/>
+</div>
+<div class="line">
+<label>
+      Colour transitions
+     </label>
+<select id="colorMode">
+<option value="smooth">
+       Smooth
+      </option>
+<option value="step">
+       Switch colours
+      </option>
+<option value="fixed">
+       Fixed colours
+      </option>
+</select>
+</div>
+<div class="line"><label for="colorOrder">Colour order</label><select id="colorOrder"><option value="random">Random selection</option><option value="ordered">Follow preset order</option></select></div>
+<div class="line">
+<label>
+      Colour speed
+     </label>
+<input id="colorSpeed" max="100" min="0" type="range"/>
+<output id="colorSpeedOut">
+</output>
+</div>
+<div class="line">
+<label>
+      Movement
+     </label>
+<select id="movement">
+<option value="orbit">
+       Orbit
+      </option>
+<option value="drift">
+       Float
+      </option>
+<option value="random">
+       Random floating
+      </option>
+<option value="none">
+       No movement
+      </option>
+</select>
+</div>
+<h3>
+     Light placement
+    </h3>
+<div class="line"><label for="placement">Placement mode</label><select id="placement"><option value="auto">Automatic</option><option value="manual">Manual only</option><option value="combined">Automatic + manual</option></select></div>
+<div class="controls"><button id="manualAdd">Place light here</button></div>
+<p class="muted" id="manualHint">Stand where you want a light. It will be placed above you after a clearance check.</p>
+<div id="manualList"></div>
+<p class="muted" id="lightStatus">
+     0 active lights
+    </p>
+<div class="controls">
+<button class="gold" id="lightTest">
+      Test lights (12s)
+     </button>
+</div>
+<p class="muted" id="lightDebug">
+</p>
+</section>
+<section class="page" data-staff="" hidden="" id="settings">
+<h3>
+     Acoustics
+    </h3>
+<label>
+<input id="effects" type="checkbox"/>
+     Hall reverb and outside muffling
+    </label>
+<div class="line">
+<label>
+      Reverb strength
+     </label>
+<input id="reverb" max="35" min="0" type="range"/>
+<output id="reverbOut">
+</output>
+</div>
+<div class="line">
+<label for="audioMode">
+      Playback engine
+     </label>
+<select id="audioMode">
+<option value="auto">
+       Automatic (hall acoustics)
+      </option>
+<option value="direct">
+       Direct audio (compatibility)
+      </option>
+</select>
+</div>
+<p class="muted" id="audioStatus">
+</p>
+<p class="muted" id="audioDebug">
+</p>
+<h3>
+     Outside audio
+    </h3>
+<div class="line">
+<label>
+      Outside volume
+     </label>
+<input id="leak" max="50" min="0" type="range"/>
+<output id="leakOut">
+</output>
+</div>
+<div class="line">
+<label>
+      Fade distance (metres)
+     </label>
+<input id="width" max="20" min="1" step="1" type="number"/>
+</div>
+</section>
+</main>
+<script src="audio-analysis.js">
+</script>
+<script src="app.js">
+</script>
+</body>
+</html>
