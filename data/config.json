@@ -1,5 +1,5 @@
 {
-  "allowedAccountIds": [],
+  "allowedAccountIds": ["YOUR_ARCANEMP_ACCOUNT_ID"],
   "streaming": {
     "bind": "127.0.0.1",
     "port": 27880,
