@@ -3,11 +3,11 @@ const $=id=>document.getElementById(id);let panel=null,audioState=null,received=
 try{personal=Number(localStorage.getItem('enchantedHallVolume')??100);if(!Number.isFinite(personal))personal=100;}catch{}personal=Math.min(100,Math.max(0,personal));
 let personalLights=null;
 const audioView=typeof location!=='undefined'&&/^\/player\/[a-f0-9]{48}\/index\.html$/.test(location.pathname);let remoteMode=false,remoteDebug='',lastRemoteReport='',lastStatus='',startupAt=0,stalled=false,everStarted=false;
-if(!audioView){try{const saved=localStorage.getItem('enchantedHallPersonalLights');if(saved==='on'||saved==='off')personalLights=saved==='on';}catch{}}
-function publishLightPreference(){if(!audioView)send('music:lightPreference',{enabled:personalLights});}
-function chooseLights(enabled){if(audioView)return;personalLights=enabled;try{if(enabled===null)localStorage.removeItem('enchantedHallPersonalLights');else localStorage.setItem('enchantedHallPersonalLights',enabled?'on':'off');}catch{}$('personalLights').value=enabled===null?'unset':enabled?'on':'off';$('lightConsent').hidden=true;publishLightPreference();}
-$('personalLights').value=personalLights===null?'unset':personalLights?'on':'off';$('personalLights').onchange=()=>{const value=$('personalLights').value;chooseLights(value==='unset'?null:value==='on');};
-$('lightsOff').onclick=()=>chooseLights(false);$('lightsOn').onclick=()=>chooseLights(true);
+if(!audioView){try{const saved=localStorage.getItem('enchantedHallPersonalLights');if(['on','static','off'].includes(saved))personalLights=saved;}catch{}}
+function publishLightPreference(){if(!audioView)send('music:lightPreference',{mode:personalLights});}
+function chooseLights(mode){if(audioView||!['on','static','off',null].includes(mode))return;personalLights=mode;try{if(mode===null)localStorage.removeItem('enchantedHallPersonalLights');else localStorage.setItem('enchantedHallPersonalLights',mode);}catch{}$('personalLights').value=mode??'unset';$('lightConsent').hidden=true;publishLightPreference();}
+$('personalLights').value=personalLights??'unset';$('personalLights').onchange=()=>{const value=$('personalLights').value;chooseLights(value==='unset'?null:value);};
+$('lightsOff').onclick=()=>chooseLights('off');$('lightsStatic').onclick=()=>chooseLights('static');$('lightsOn').onclick=()=>chooseLights('on');
 window.addEventListener('music:lightPrompt',e=>{if(audioView)return;$('lightConsent').hidden=!e.detail||personalLights!==null;if(!$('lightConsent').hidden)$('lightsOff').focus();});
 let startedEpoch=-1,seekStamp=0,displayGain=0,targetGain=0;
 let audio=null, loading=false, playPending=false, backend='plain', directOnly=false, lastError='', audioMode='auto', lastRetry=0, silentSince=0;

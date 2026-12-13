@@ -30,7 +30,7 @@
      100%
     </output>
 </div>
-<div class="line" id="personalLightsRow"><label for="personalLights">Personal light effects</label><select id="personalLights"><option value="unset">Ask me again (off)</option><option value="off">Off</option><option value="on">On</option></select></div>
+<div class="line" id="personalLightsRow"><label for="personalLights">Personal light effects</label><select id="personalLights"><option value="unset">Ask me again (off)</option><option value="off">Off</option><option value="static">Static lighting</option><option value="on">Full effects</option></select></div>
 <section hidden="" id="listener">
 <h3 id="listenerTrack">
      Nothing playing
@@ -379,8 +379,9 @@
 <aside id="lightConsent" hidden role="dialog" aria-modal="true" aria-labelledby="lightConsentTitle">
 <h2 id="lightConsentTitle">Great Hall light show</h2>
 <p>A light show is active nearby. It may contain moving lights, flashes and changing colours that can affect people with photosensitivity.</p>
-<p>Light effects are off until you choose. You can change your preference at any time using /music.</p>
-<div class="controls"><button id="lightsOff" class="gold">Keep lights off</button><button id="lightsOn">Enable lights</button></div>
+<p>Light effects are off until you choose. Static lighting has no movement, flashing or music reactions, but colours may change gradually when staff select another preset. It is not guaranteed safe for photosensitivity.</p>
+<p>Choose Off to avoid the custom light effects entirely. You can change your preference at any time using /music.</p>
+<div class="controls"><button id="lightsOff" class="gold">Keep lights off</button><button id="lightsStatic">Static lighting</button><button id="lightsOn">Full effects</button></div>
 </aside>
 <script src="audio-analysis.js">
 </script>
